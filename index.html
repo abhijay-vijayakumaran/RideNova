@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideNova</title>
+
+
+  <!-- Icon -->
+  <link rel="icon"
+    href="https://png.pngtree.com/png-vector/20241021/ourlarge/pngtree-minimalist-black-and-yellow-motorcycle-design-png-image_14138419.png">
+
+  <!-- fontawesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Oxygen:wght@300;400;700&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+    rel="stylesheet">
+
+
+
+  <style>
+    * {
+      font-family: "Rubik", sans-serif;
+    }
+
+    html {
+      scroll-padding: 10rem;
+    }
+
+    .text-style:hover {
+      background-color: rgb(255, 0, 0);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 20px;
+      transition: 1s ease-in-out;
+
+
+
+    }
+
+    .bt-margin {
+      margin-top: auto;
+    }
+
+    .uniform-img {
+      height: 210px;
+    }
+
+    .title-height {
+      height: 57px;
+    }
+
+
+    .card-main-img {
+      height: 40%;
+    }
+
+    #Toggler {
+      visibility: hidden;
+      opacity: 0;
+
+
+    }
+
+    #NavTogItems {
+      visibility: visible;
+      opacity: 1;
+      align-items: center;
+    }
+
+
+    @media screen and (max-width : 730px) {
+      #Toggler {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      #NavTogItems {
+        visibility: hidden;
+        opacity: 0;
+        font-size: 0px;
+        padding: 0px;
+      }
+
+    }
+  </style>
+
+</head>
+
+<body>
+
+
+  <!-- navbar -->
+  <nav class="navbar bg-warning sticky-top border-bottom pb-2 border-dark border-3">
+    <div class="container-fluid ">
+      <a class="navbar-brand ps-3" href="#">
+        <!-- <img src="/docs/5.3/assets/brand/bootstrap-logo.svg" alt="Logo" width="30" height="24" class="d-inline-block align-text-top"> -->
+        <i class="fa-solid fa-person-biking fa-bounce" style="color: rgb(0, 0, 0);"></i>
+        RideNova
+      </a>
+      <div class="nav-items pt-3">
+        <ul type="none" class="d-flex ">
+          <ul type="none" class="d-flex" id="NavTogItems">
+            <li class="px-3"><a class="text-decoration-none text-dark text-style" href="#">Home</a></li>
+            <li class="px-3"><a class="text-decoration-none text-dark text-style" href="#types">Types</a></li>
+            <li class="px-3"><a class="text-decoration-none text-dark text-style" href="#bikes">Bikes</a></li>
+            <li class="px-3"><a class="text-decoration-none text-dark text-style" href="#scooters">Scooters</a></li>
+            <li class="px-3"><a class="text-decoration-none text-dark text-style" href="#testRide">Test Ride</a></li>
+          </ul>
+
+          <li id="Toggler"> <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+              data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button></li>
+          <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+            aria-labelledby="offcanvasNavbarLabel">
+            <div class="offcanvas-header">
+              <h5 class="offcanvas-title text-warning" id="offcanvasNavbarLabel">MENU</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+              <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item">
+                  <a class="nav-link" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#types">Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#bikes">Bikes</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#scooters">Scooters</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#testRide">Test Ride</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#contacts">Contacts</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+      </div>
+  </nav>
+
+  <!-- landingpage -->
+
+  <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner w-100">
+      <div class="carousel-item active">
+        <img src="./Media/compressed_vehicle_ad_1.jpg" class="d-block w-100" alt="...">
+      </div>
+      <div class="carousel-item">
+        <img src="./Media/compressed_vehicle_ad_2.jpg" class="d-block w-100" alt="...">
+      </div>
+      <div class="carousel-item">
+        <img src="./Media/compressed_vehicle_ad_3.jpg" class="d-block w-100" alt="...">
+      </div>
+    </div>
+  </div>
+
+  <!--Types -->
+
+  <section class="container-fluid bg-light pt-3 pb-3" id="types">
+    <section class="p-bikes container text-center">
+      <h2 class="text-center mt-4 mb-5">Types</h2>
+      <div class="row g-1 my-5 ps-5 ms-5">
+
+        <!-- CARD -->
+        <div class="col-sm-12 col-md-6 col-lg-4">
+          <div class="card h-100 w-75 text-center p-3 d-flex ">
+
+            <img
+              src="https://cdni.autocarindia.com/ExtraImages/20220708032806_TVS%20RONIN%20TD%20Galactic%20Grey%20Final.jpg"
+              class="card-img-top uniform-img">
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Bikes</h5>
+              <p class="card-text">
+                Powerful two-wheel vehicles designed for speed, performance, and thrilling road experiences.
+              </p>
+
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-primary bt-margin" data-bs-toggle="modal"
+                data-bs-target="#exampleModalBike">
+                View All Products
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="exampleModalBike" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-xl">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="exampleModalLabel">All Bikes</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <div class="row ms-5 ps-4 g-1 my-5">
+
+                        <!-- row 1 -->
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/127607/splendor-plus-xtec-right-side-view-5.jpeg?isig=0"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Hero Splendor Plus Xtec</h5>
+                              <p class="card-text">Ride smarter and fuel efficiency, making it perfect companion for
+                                comfortable.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Fully digital instrument cluster</li>
+                              <li class="list-group-item">Bluetooth connectivity</li>
+                              <li class="list-group-item">i3S fuel-saving technology</li>
+                            </ul>
+                            <div class="card-body text-center">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.80,000</button>
+
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/1/versions/tvs-raider-125-drum1741766352464.jpg"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">TVS Raider 125 </h5>
+                              <p class="card-text">A sporty commuter that blends performance,and smart technology for
+                                everyday riding.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Fully digital/TFT display </li>
+                              <li class="list-group-item">Eco & Power riding modes</li>
+                              <li class="list-group-item">LED headlamp</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.98,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/209893/r15-right-side-view-3.png?isig=0"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Yamaha R15 V4</h5>
+                              <p class="card-text">A race-inspired sport bike that delivers thrilling performance with
+                                aggressive styling.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Traction Control</li>
+                              <li class="list-group-item">Quick Shifter</li>
+                              <li class="list-group-item">Assist & Slipper Clutch</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.2,00,000</button>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- row 2 -->
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+
+                          <div class="card" style="width: 18rem;">
+                            <img src="https://imgd.aeplcdn.com/1056x594/n/oxqqleb_1768251.jpg?q=80"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Royal Enfield Classic 350</h5>
+                              <p class="card-text">A timeless cruiser known for its retro design and smooth riding
+                                experience.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">J-Series Engine</li>
+                              <li class="list-group-item">Dual Channel ABS</li>
+                              <li class="list-group-item">Comfortable Ergonomics</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.2,00,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/129743/duke-200-right-side-view-5.jpeg?isig=0"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">KTM Duke 200</h5>
+                              <p class="card-text">A powerful street bike designed for sharp performance and aggressive
+                                riding.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">ABS</li>
+                              <li class="list-group-item">Lightweight Frame</li>
+                              <li class="list-group-item">Liquid Cooling</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.1,85,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVfwsNQDT9DVwYrM4qG7o-hqhjcYhGGLoN6A&s"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Bajaj Pulsar NS200</h5>
+                              <p class="card-text">A performance-oriented bike offering strong power and sporty
+                                dynamics.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">ABS</li>
+                              <li class="list-group-item">Perimeter Frame</li>
+                              <li class="list-group-item">Triple Spark Engine</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.1,25,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- row 3 -->
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEy-zGnw9-AGTdpaxVq1_AEejDvcAi12fkOA&s"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Honda Shine 125</h5>
+                              <p class="card-text">A smooth and efficient commuter known for reliability and comfort.
+                              </p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">CBS</li>
+                              <li class="list-group-item">Fuel Injection</li>
+                              <li class="list-group-item">Silent Start</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.86,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/121183/tvs-apache-rtr-160-4v-right-side-view0.jpeg?isig=0"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">TVS Apache RTR 160 4V</h5>
+                              <p class="card-text">A sporty bike with race-inspired performance and sharp styling.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Oil Cooling</li>
+                              <li class="list-group-item">Ride Modes</li>
+                              <li class="list-group-item">SmartXonnect</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.1,20,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img src="https://i.pinimg.com/736x/d3/4d/91/d34d910c7ab7149fe4901b3f2e74f42a.jpg"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Yamaha MT-15 V2</h5>
+                              <p class="card-text">A stylish naked street bike with strong performance and modern.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">VVA Engine</li>
+                              <li class="list-group-item">Traction Control</li>
+                              <li class="list-group-item">LED Setup</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.1,70,000</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-warning" data-bs-dismiss="modal">Close</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="col-sm-12 col-md-6 col-lg-4">
+          <div class="card h-100 w-75 text-center p-3 d-flex ">
+
+            <img src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/185315/jupiter-right-side-view-8.jpeg?isig=0&q=100"
+              class="card-img-top uniform-img">
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Scooters</h5>
+              <p class="card-text">
+                Glide through the city with ultimate comfort, style, and effortless performance.
+              </p>
+
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-primary bt-margin" data-bs-toggle="modal"
+                data-bs-target="#exampleModalScooter">
+                View All Products
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="exampleModalScooter" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-xl">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="exampleModalLabel">All Scooters</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <div class="row ms-5 ps-4 g-1 my-5">
+
+                        <!-- row 1 -->
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://imgd.aeplcdn.com/1056x594/n/cw/ec/44686/activa-6g-right-side-view-2.png?isig=0&q=80"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Honda Activa 6G</h5>
+                              <p class="card-text">A highly trusted scooter known for smooth performance and everyday
+                                reliability.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Silent Start</li>
+                              <li class="list-group-item">Fuel Injection</li>
+                              <li class="list-group-item">LED Headlamp</li>
+                            </ul>
+                            <div class="card-body text-center">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.78,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://imgd.aeplcdn.com/1056x594/n/cw/ec/188491/access-125-right-side-view-20.png?isig=0&q=80"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Suzuki Access 125</h5>
+                              <p class="card-text">A refined and powerful scooter offering comfort and excellent
+                                mileage.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">SEP Engine</li>
+                              <li class="list-group-item">External Fuel Fill</li>
+                              <li class="list-group-item">Digital Console</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.80,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-QnFAr1fCj3ArZ0E4BhPmjTd-Xe0cMCEF2A&s"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">TVS Jupiter 125</h5>
+                              <p class="card-text">A practical family scooter with comfort-focused design and storage
+                                space.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Large Underseat Storage</li>
+                              <li class="list-group-item">LED Headlamp</li>
+                              <li class="list-group-item">SmartXonnect</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.76,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- row 2 -->
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/103097/ray-zr-125-right-side-view-2.png?isig=0"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Yamaha RayZR 125 Fi Hybrid</h5>
+                              <p class="card-text">A sporty scooter with lightweight design and hybrid performance.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Hybrid Assist</li>
+                              <li class="list-group-item">LED Lights</li>
+                              <li class="list-group-item">Bluetooth Connectivity</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.85,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://www.otocapital.in/_next/image?url=https%3A%2F%2Fassets.otocapital.in%2Fproduction%2Fmetallic-blue-tvs-ntorq-125-image.jpeg&w=1536&q=75"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">TVS Ntorq 125</h5>
+                              <p class="card-text">A performance-oriented scooter popular among young riders.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">SmartXonnect</li>
+                              <li class="list-group-item">Sport Mode</li>
+                              <li class="list-group-item">Digital Console</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.88,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjD4eTLdVwWMsL2F9AVuht3cYwbGSKXNGOgQ&s"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Honda Dio</h5>
+                              <p class="card-text">A stylish and lightweight scooter designed for fun city rides.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Sporty Design</li>
+                              <li class="list-group-item">LED Headlamp</li>
+                              <li class="list-group-item">Digital Meter</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.70,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- row 3 -->
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://cdn.suzukimotorcycle.co.in/public-live/uploads/color-images/original/Burgman%20Street%20-%20Standard%20white%20side%20shot_61bd872eae161_61c97f532a208.jpeg"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Suzuki Burgman Street 125</h5>
+                              <p class="card-text">A premium maxi-style scooter offering comfort and long ride
+                                capability.
+                              </p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Maxi Design</li>
+                              <li class="list-group-item">USB Charger</li>
+                              <li class="list-group-item">Comfortable Seating</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.96,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnb57jpvOcalaNYAeUD6f3MxdnseZ9VLK9zw&s"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">TVS iQube</h5>
+                              <p class="card-text">A smart electric scooter designed for eco-friendly urban commuting.
+                              </p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Electric Motor</li>
+                              <li class="list-group-item">Connected App</li>
+                              <li class="list-group-item">Fast Charging</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.1,10,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/147925/450x-right-side-view-2.png?isig=0&q=100"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Ather 450X</h5>
+                              <p class="card-text">A high-performance electric scooter packed with advanced technology.
+                              </p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Touchscreen Dashboard</li>
+                              <li class="list-group-item">Fast Charging</li>
+                              <li class="list-group-item">Riding Modes</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.1,40,000</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-warning" data-bs-dismiss="modal">Close</button>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="col-sm-12 col-md-6 col-lg-4">
+          <div class="card h-100 w-75 text-center p-3 d-flex ">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiFf-Zld6R3PkMOuyfsr41OScMJx9UfCIX-w&s"
+              class="card-img-top uniform-img">
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Quads</h5>
+              <p class="card-text">
+                Conquer every terrain with power, control, and unstoppable off-road adventure.
+              </p>
+
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-primary bt-margin" data-bs-toggle="modal"
+                data-bs-target="#exampleModalQuads">
+                View All Products
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="exampleModalQuads" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-xl">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="exampleModalLabel">All Quads</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <div class="row ms-5 ps-4 g-1 my-5">
+
+                        <!-- row 1 -->
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://cdn11.bigcommerce.com/s-qednt2kkow/images/stencil/1280x1280/products/787/5823/RAPTOR_700_side_9055_desert_tan__00168.1670385104.jpg?c=1"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Yamaha Raptor 700R</h5>
+                              <p class="card-text">A powerful sport ATV built for high-speed off-road performance and
+                                control.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">686cc Engine</li>
+                              <li class="list-group-item">Fuel Injection</li>
+                              <li class="list-group-item">Sport Suspension</li>
+                            </ul>
+                            <div class="card-body text-center">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.3,30,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4XzwNGkssQCzkkTcg9pthG1GKIHQl0STFqQ&s"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Honda TRX450R</h5>
+                              <p class="card-text">A race-ready quad bike known for excellent handling and strong
+                                torque.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">4-Stroke Engine</li>
+                              <li class="list-group-item">Lightweight Frame</li>
+                              <li class="list-group-item">Electric Start</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.7,00,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgVH2QIY2LCX78lw3yEMKG9hkKcHUPmAdwFg&s"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Suzuki LT-R450</h5>
+                              <p class="card-text">A high-performance ATV designed for competitive racing and agility.
+                              </p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Racing Engine</li>
+                              <li class="list-group-item">Sport Chassis</li>
+                              <li class="list-group-item">Advanced Suspension</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.7,50,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- row 2 -->
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://2d-racing.com/wp-content/uploads/2025/08/YFZ-450-R-2014-2023-DAVID-THARAN-ORIGINAL-SIDE-VIEW-1000x750.jpg"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Yamaha YFZ450</h5>
+                              <p class="card-text">A top-tier sport quad offering thrilling acceleration and precision
+                                control.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">High-Performance Engine</li>
+                              <li class="list-group-item">Lightweight Design</li>
+                              <li class="list-group-item">Race Tuning</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.8,50,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQH7FjRJmQBt-ktbaJ_2h3v28tZiHORT1gNEA&s"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Suzuki LT250R</h5>
+                              <p class="card-text">A legendary racing quad known for its lightweight build and powerful
+                                engine.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Liquid-Cooled Engine</li>
+                              <li class="list-group-item">Manual Transmission</li>
+                              <li class="list-group-item">Disc Brakes</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.6,00,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiFf-Zld6R3PkMOuyfsr41OScMJx9UfCIX-w&s"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Kawasaki KFX700</h5>
+                              <p class="card-text">A sporty ATV designed for smooth power delivery and off-road comfort.
+                              </p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">V-Twin Engine</li>
+                              <li class="list-group-item">Automatic Transmission</li>
+                              <li class="list-group-item">Independent Suspension</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.7,50,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- row 3 -->
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAn-MB4XY2Js0_PGyLaJrndCd0xmrflmf_yA&s"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Honda TRX250R</h5>
+                              <p class="card-text">A classic quad bike famous for its racing success and reliability.
+                              </p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">High Torque Engine</li>
+                              <li class="list-group-item">Lightweight Build</li>
+                              <li class="list-group-item">Race Proven</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.6,50,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_nH9PcIwEgG-yTSa6764J4YmuIq2foaGcVw&s"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Yamaha Banshee</h5>
+                              <p class="card-text">A legendary two-stroke with raw power and performance.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Twin Cylinder Engine</li>
+                              <li class="list-group-item">Lightweight Frame</li>
+                              <li class="list-group-item">High Speed</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.7,00,000</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12 col-lg-6 col-xl-4 py-2">
+                          <div class="card" style="width: 18rem;">
+                            <img
+                              src="https://www.cpsc.gov/s3fs-public/styles/recall_product/public/Recall.2015.15067.Vehicle-front-view_800.jpg?VersionId=VhIxnP8y1tqlvczTUDJDj6.gFLYPb6EB&itok=vBeUBCqQ"
+                              class="card-img-top uniform-img" alt="...">
+                            <div class="card-body">
+                              <h5 class="card-title title-height">Gibbs Quadski</h5>
+                              <p class="card-text">An innovative quad that switch between land and water.</p>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                              <li class="list-group-item">Amphibious Design</li>
+                              <li class="list-group-item">Water Jet Propulsion</li>
+                              <li class="list-group-item">72 km/h Speed</li>
+                            </ul>
+                            <div class="card-body">
+                              <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                              <button type="button" class="btn btn-outline-success">Rs.12,00,000</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-warning" data-bs-dismiss="modal">Close</button>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Popular bikes -->
+  <section class="container-fluid bg-warning pt-3 pb-3" id="bikes">
+    <section class="p-bikes container text-center">
+      <h2 class="text-center mt-4 mb-5">Popular Bikes</h2>
+      <div class="row g-4 my-5">
+
+        <!-- CARD -->
+        <div class="col-sm-12 col-md-6 col-xl-3">
+          <div class="card h-100 text-center p-3 d-flex ">
+
+            <img src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/127607/splendor-plus-xtec-right-side-view-5.jpeg?isig=0"
+              class="card-img-top uniform-img">
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title title-height">The Hero Splendor Plus Xtec</h5>
+              <p class="card-text">
+                Powerful two-wheel vehicles designed for speed, performance, and thrilling road experiences.
+              </p>
+
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal"
+                data-bs-target="#staticBackdropb1">
+                View Details
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="staticBackdropb1" data-bs-backdrop="static" data-bs-keyboard="false"
+                tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="staticBackdropLabel">The Hero Splendor Plus Xtec</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <div class="card" style="width: 75%; margin:auto">
+                        <img
+                          src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/127607/splendor-plus-xtec-right-side-view-5.jpeg?isig=0"
+                          class="card-img-top card-main-img" alt="...">
+                        <div class="card-body">
+                          <p class="card-text">The Hero Splendor Plus Xtec is a smart and reliable commuter bike
+                            designed for everyday riding, combining excellent fuel efficiency with modern technology. It
+                            is powered by a refined 97.2cc engine that delivers smooth performance, making it ideal for
+                            city traffic as well as longer daily commutes.
+                            This bike stands out with its advanced features like a fully digital instrument cluster with
+                            Bluetooth connectivity, allowing riders to stay connected on the go. With its comfortable
+                            seating, durable build, and low maintenance cost, the Splendor Plus Xtec continues to be a
+                            top choice for practical and budget-friendly riders.</p>
+                          <br>
+
+                          <h5> Key Features</h5>
+                          97.2cc Air-Cooled Engine<br>
+                          Bluetooth Connectivity with Call/SMS Alerts<br>
+                          Fully Digital Instrument Cluster<br>
+                          i3S Fuel Saving Technology<br>
+                          Excellent Mileage (Approx. 70 km/l)<br>
+                          Integrated Braking System (IBS)<br>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-outline-warning" data-bs-dismiss="modal">Close</button>
+                      <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                      <button type="button" class="btn btn-outline-success">Rs.80,000</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="col-sm-12 col-md-6 col-xl-3">
+          <div class="card h-100 text-center p-3 d-flex ">
+
+            <img src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/209893/r15-right-side-view-3.png?isig=0"
+              class="card-img-top uniform-img">
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title title-height">Yamaha R15 V4</h5>
+              <p class="card-text">
+                A race-inspired sport bike that delivers thrilling performance with aggressive styling.
+              </p>
+
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal"
+                data-bs-target="#staticBackdropb2">
+                View Details
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="staticBackdropb2" data-bs-backdrop="static" data-bs-keyboard="false"
+                tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="staticBackdropLabel">Yamaha R15 V4</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <div class="card" style="width: 75%; margin:auto">
+                        <img src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/209893/r15-right-side-view-3.png?isig=0"
+                          class="card-img-top card-main-img" alt="...">
+                        <div class="card-body">
+                          <p class="card-text">The Yamaha R15 V4 is a race-inspired sport bike designed to deliver
+                            thrilling performance, sharp handling, and advanced technology for enthusiasts. Powered by a
+                            155cc liquid-cooled engine, it produces strong power and smooth acceleration, making it
+                            ideal for both city rides and track-focused performance.
+
+                            It stands out with premium features like traction control, assist & slipper clutch, and a
+                            fully digital instrument cluster with smartphone connectivity, offering a modern and
+                            connected riding experience. With its aggressive design, aerodynamic body, and superior
+                            stability, the R15 V4 brings a true supersport feel to everyday riders.</p>
+                          <br>
+
+                          <h5> Key Features</h5>
+                          155cc Liquid-Cooled Engine <br>
+                          Variable Valve Actuation (VVA)<br>
+                          Traction Control System<br>
+                          Assist & Slipper Clutch<br>
+                          Dual Channel ABS<br>
+                          Fully Digital Display with Bluetooth Connectivity
+                        </div>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-outline-warning" data-bs-dismiss="modal">Close</button>
+                      <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                      <button type="button" class="btn btn-outline-success">Rs.2,00,000</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="col-sm-12 col-md-6 col-xl-3">
+          <div class="card h-100 text-center p-3 d-flex ">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVfwsNQDT9DVwYrM4qG7o-hqhjcYhGGLoN6A&s"
+              class="card-img-top uniform-img">
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title title-height">Bajaj Pulsar NS200</h5>
+              <p class="card-text">
+                A performance-oriented bike offering strong power and sporty dynamics.
+              </p>
+
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal"
+                data-bs-target="#staticBackdropb3">
+                View Details
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="staticBackdropb3" data-bs-backdrop="static" data-bs-keyboard="false"
+                tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="staticBackdropLabel">Bajaj Pulsar NS200</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <div class="card" style="width: 75%; margin:auto">
+                        <img
+                          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVfwsNQDT9DVwYrM4qG7o-hqhjcYhGGLoN6A&s"
+                          class="card-img-top card-main-img" alt="...">
+                        <div class="card-body">
+                          <p class="card-text">The Bajaj Pulsar NS200 is a powerful streetfighter bike designed for
+                            riders who seek a perfect balance of performance, style, and control. Powered by a 199.5cc
+                            liquid-cooled engine, it delivers strong acceleration and smooth power output, making it
+                            ideal for both city riding and highway cruising.
+
+                            With its aggressive design, perimeter frame, and advanced suspension setup, the NS200 offers
+                            excellent stability and handling even at higher speeds. It also features modern upgrades
+                            like a Bluetooth-enabled digital console with navigation and full LED lighting, giving
+                            riders a connected and premium riding experience.</p>
+                          <br>
+
+                          <h5> Key Features</h5>
+                          199.5cc Liquid-Cooled Engine <br>
+                          Dual Channel ABS<br>
+                          USD Front Forks & Mono-shock Suspension<br>
+                          Bluetooth Digital Console with Navigation<br>
+                          LED Lighting Setup<br>
+                          Perimeter Frame for Better Stability
+                        </div>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-outline-warning" data-bs-dismiss="modal">Close</button>
+                      <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                      <button type="button" class="btn btn-outline-success">Rs.1,25,000</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="col-sm-12 col-md-6 col-xl-3">
+          <div class="card h-100 text-center p-3 d-flex ">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEy-zGnw9-AGTdpaxVq1_AEejDvcAi12fkOA&s"
+              class="card-img-top uniform-img">
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title title-height">Honda Shine 125</h5>
+              <p class="card-text">
+                A smooth and efficient commuter known for reliability and comfort.
+              </p>
+
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal"
+                data-bs-target="#staticBackdropb4">
+                View Details
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="staticBackdropb4" data-bs-backdrop="static" data-bs-keyboard="false"
+                tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="staticBackdropLabel">Honda Shine 125</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <div class="card" style="width: 75%; margin:auto">
+                        <img
+                          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEy-zGnw9-AGTdpaxVq1_AEejDvcAi12fkOA&s"
+                          class="card-img-top card-main-img" alt="...">
+                        <div class="card-body">
+                          <p class="card-text">The Honda Shine 125 is a refined and reliable commuter bike known for its
+                            smooth engine performance, comfort, and fuel efficiency. Powered by a 123.94cc fuel-injected
+                            engine, it delivers consistent power and a vibration-free ride, making it perfect for daily
+                            commuting in both city and semi-urban conditions.
+
+                            Designed with practicality in mind, the Shine 125 offers a comfortable seating position,
+                            durable build quality, and low maintenance costs. With features like silent start technology
+                            and enhanced suspension, it ensures a hassle-free and enjoyable riding experience for all
+                            types of riders.</p>
+                          <br>
+
+                          <h5> Key Features</h5>
+                          123.94cc Fuel-Injected Engine <br>
+                          Silent Start with ACG Motor<br>
+                          Combi Braking System (CBS)<br>
+                          Enhanced Suspension for Comfort<br>
+                          Excellent Mileage<br>
+                          Durable & Low Maintenance Design
+                        </div>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-outline-warning" data-bs-dismiss="modal">Close</button>
+                      <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                      <button type="button" class="btn btn-outline-success">Rs.86,000</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Caruseol bikes  -->
+
+  <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <section class="row container-fluid my-5">
+          <div class="col-sm-8 mx-auto g-4">
+
+            <div class="card mb-3 mb-4" style="max-width: 1500px;">
+              <div class="row g-0">
+                <div class="col-md-4">
+                  <img src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/129743/duke-200-right-side-view-5.jpeg?isig=0"
+                    class="img-fluid rounded-start" alt="...">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body">
+                    <h3 class="card-title ">KTM Duke 200</h3>
+                    <p class="card-text">A powerful street bike designed for sharp performance and aggressive riding</p>
+                    <h5>Features</h5>
+                    <ul>
+                      <li>ABS</li>
+                      <li>Lightweight Frame</li>
+                      <li>Liquid Cooling</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card mb-3 mb-4" style="max-width: 1500px;">
+              <div class="row g-0">
+                <div class="col-md-4">
+                  <img src="https://imgd.aeplcdn.com/1056x594/n/oxqqleb_1768251.jpg?q=80"
+                    class="img-fluid rounded-start" alt="...">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body">
+                    <h3 class="card-title">Royal Enfield Classic 350</h3>
+                    <p class="card-text">A timeless cruiser known for its retro design and smoot riding experience</p>
+                    <h5>Features</h5>
+                    <ul>
+                      <li>J-Series Engine</li>
+                      <li>Dual Channel ABS</li>
+                      <li>Comfortable Ergonomics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="carousel-item active">
+        <section class="row container-fluid my-5">
+          <div class="col-sm-8 mx-auto g-4">
+
+            <div class="card mb-3 mb-4" style="max-width: 1500px;">
+              <div class="row g-0">
+                <div class="col-md-4">
+                  <img
+                    src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/127607/splendor-plus-xtec-right-side-view-5.jpeg?isig=0"
+                    class="img-fluid rounded-start" alt="...">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body">
+                    <h3 class="card-title ">Hero Splender Plus Xtec</h3>
+                    <p class="card-text">Ride smarter and fuel efficiency making it perfect companion for comfortable.
+                    </p>
+                    <h5>Features</h5>
+                    <ul>
+                      <li>Fully Digital Instrument Cluster</li>
+                      <li>Bluetooth Connectivity</li>
+                      <li>i3S Fuel-Saving Technology</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card mb-3 mb-4" style="max-width: 1500px;">
+              <div class="row g-0">
+                <div class="col-md-4">
+                  <img src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/1/versions/tvs-raider-125-drum1741766352464.jpg"
+                    class="img-fluid rounded-start" alt="...">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body">
+                    <h3 class="card-title">TVS Raider 125</h3>
+                    <p class="card-text">A sporty commutter that blends performance and smart technology for everyday
+                      riding</p>
+                    <h5>Features</h5>
+                    <ul>
+                      <li>Fully Digital-TFT Display</li>
+                      <li>Eco and Power riding Modes</li>
+                      <li>LED Headlamp</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying"
+      data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying"
+      data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+  <!-- popular scooters -->
+  <section class="container-fluid bg-warning pt-3 pb-3" id="scooters">
+    <section class="p-scooters container text-center">
+      <h2 class="text-center mt-4 mb-5">Popular Scooters</h2>
+      <div class="row g-4 my-5">
+
+        <!-- CARD -->
+        <div class="col-sm-12 col-md-6 col-xl-3">
+          <div class="card h-100 text-center p-3 d-flex ">
+
+            <img
+              src="https://www.otocapital.in/_next/image?url=https%3A%2F%2Fassets.otocapital.in%2Fproduction%2Fmetallic-blue-tvs-ntorq-125-image.jpeg&w=1536&q=75"
+              class="card-img-top uniform-img">
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title title-height">TVS Ntorq 125</h5>
+              <p class="card-text">
+                A performance-oriented scooter popular among young riders.
+              </p>
+
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal"
+                data-bs-target="#staticBackdrops1">
+                View Details
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="staticBackdrops1" data-bs-backdrop="static" data-bs-keyboard="false"
+                tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="staticBackdropLabel">TVS Ntorq 125</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <div class="card" style="width: 75%; margin:auto">
+                        <img
+                          src="https://www.otocapital.in/_next/image?url=https%3A%2F%2Fassets.otocapital.in%2Fproduction%2Fmetallic-blue-tvs-ntorq-125-image.jpeg&w=1536&q=75"
+                          class="card-img-top card-main-img" alt="...">
+                        <div class="card-body">
+                          <p class="card-text">The TVS Ntorq 125 is a sporty and performance-focused scooter designed
+                            for riders who want a mix of power, style, and smart technology. Powered by a 124.8cc
+                            3-valve engine, it delivers strong acceleration and quick pickup, making it one of the most
+                            exciting scooters for city rides.
+
+                            Inspired by TVS Racing, the Ntorq stands out with its aggressive design and advanced
+                            features like a Bluetooth-enabled digital console with 60+ smart functions, offering
+                            navigation, ride stats, and call alerts. With its comfortable suspension, sharp handling,
+                            and practical features like external fuel fill and USB charging, it provides both
+                            performance and convenience for everyday use.</p>
+                          <br>
+
+                          <h5> Key Features</h5>
+                          124.8cc 3-Valve CVTi Engine <br>
+                          SmartXonnect Bluetooth Connectivity<br>
+                          Fully Digital Console (60+ Features)<br>
+                          220mm Front Disc Brake<br>
+                          Telescopic Suspension for Comfort<br>
+                          USB Charging Port
+
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-outline-warning" data-bs-dismiss="modal">Close</button>
+                      <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                      <button type="button" class="btn btn-outline-success">Rs.88,000</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="col-sm-12 col-md-6 col-xl-3">
+          <div class="card h-100 text-center p-3 d-flex ">
+
+            <img src="https://imgd.aeplcdn.com/1056x594/n/cw/ec/44686/activa-6g-right-side-view-2.png?isig=0&q=80"
+              class="card-img-top uniform-img">
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title title-height">Honda Activa 6G</h5>
+              <p class="card-text">
+                Powerful two-wheel vehicles designed for speed, performance, and thrilling road experiences.
+              </p>
+
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal"
+                data-bs-target="#staticBackdrops2">
+                View Details
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="staticBackdrops2" data-bs-backdrop="static" data-bs-keyboard="false"
+                tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="staticBackdropLabel">Honda Activa 6G</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <div class="card" style="width: 75%; margin:auto">
+                        <img
+                          src="https://imgd.aeplcdn.com/1056x594/n/cw/ec/44686/activa-6g-right-side-view-2.png?isig=0&q=80"
+                          class="card-img-top card-main-img" alt="...">
+                        <div class="card-body">
+                          <p class="card-text">The Honda Activa 6G is one of India’s most trusted scooters, known for
+                            its smooth performance, reliability, and everyday practicality. Powered by a 109.51cc
+                            fuel-injected engine, it delivers a refined and fuel-efficient ride, making it ideal for
+                            daily commuting in city conditions.
+
+                            Designed for comfort and convenience, the Activa 6G features a telescopic front suspension
+                            and improved ergonomics, ensuring a smooth riding experience even on uneven roads. With its
+                            durable build quality, low maintenance, and user-friendly features, it remains a top choice
+                            for riders of all age groups.</p>
+                          <br>
+
+                          <h5> Key Features</h5>
+                          109.51cc Fuel-Injected Engine <br>
+                          Silent Start with ACG Motor<br>
+                          Telescopic Front Suspension<br>
+                          External Fuel Filling System<br>
+                          Engine Start/Stop Switch<br>
+                          Excellent Mileage & Reliability
+
+                        </div>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-outline-warning" data-bs-dismiss="modal">Close</button>
+                      <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                      <button type="button" class="btn btn-outline-success">Rs.78,000</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="col-sm-12 col-md-6 col-xl-3">
+          <div class="card h-100 text-center p-3 d-flex ">
+
+            <img src="https://imgd.aeplcdn.com/1056x594/n/cw/ec/188491/access-125-right-side-view-20.png?isig=0&q=80"
+              class="card-img-top uniform-img">
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title title-height">Suzuki Access 125</h5>
+              <p class="card-text">
+                A refined and powerful scooter offering comfort and excellent mileage.
+              </p>
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal"
+                data-bs-target="#staticBackdrops3">
+                View Details
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="staticBackdrops3" data-bs-backdrop="static" data-bs-keyboard="false"
+                tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="staticBackdropLabel">Suzuki Access 125</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <div class="card" style="width: 75%; margin:auto">
+                        <img
+                          src="https://imgd.aeplcdn.com/1056x594/n/cw/ec/188491/access-125-right-side-view-20.png?isig=0&q=80"
+                          class="card-img-top card-main-img" alt="...">
+                        <div class="card-body">
+                          <p class="card-text">The Suzuki Access 125 is a well-balanced and reliable scooter known for
+                            its smooth engine performance, comfort, and practical features. Powered by a 124cc
+                            air-cooled engine, it delivers refined power and excellent fuel efficiency, making it a
+                            great choice for daily commuting and family use.
+
+                            Designed with convenience in mind, the Access 125 offers features like external fuel
+                            filling, large under-seat storage, and a Bluetooth-enabled digital console, enhancing
+                            everyday usability. Its comfortable seating, lightweight build, and stable ride quality make
+                            it ideal for both city rides and longer journeys.</p>
+                          <br>
+
+                          <h5> Key Features</h5>
+                          124cc Fuel-Injected Engine <br>
+                          External Fuel Filling System<br>
+                          Large Underseat Storage (24L approx)<br>
+                          Bluetooth Digital Console (Ride Connect)<br>
+                          Telescopic Front Suspension<br>
+                          Excellent Mileage (~45 km/l)
+                        </div>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-outline-warning" data-bs-dismiss="modal">Close</button>
+                      <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                      <button type="button" class="btn btn-outline-success">Rs.80,000</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="col-sm-12 col-md-6 col-xl-3">
+          <div class="card h-100 text-center p-3 d-flex ">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnb57jpvOcalaNYAeUD6f3MxdnseZ9VLK9zw&s"
+              class="card-img-top uniform-img">
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title title-height">TVS iQube</h5>
+              <p class="card-text">
+                A smart electric scooter designed for eco-friendly urban commuting.
+              </p>
+
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-warning mt-auto" data-bs-toggle="modal"
+                data-bs-target="#staticBackdrops4">
+                View Details
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="staticBackdrops4" data-bs-backdrop="static" data-bs-keyboard="false"
+                tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="staticBackdropLabel">TVS iQube</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <div class="card" style="width: 75%; margin:auto">
+                        <img
+                          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnb57jpvOcalaNYAeUD6f3MxdnseZ9VLK9zw&s"
+                          class="card-img-top card-main-img" alt="...">
+                        <div class="card-body">
+                          <p class="card-text">The TVS iQube is a smart and eco-friendly electric scooter designed for
+                            modern urban commuting, offering a smooth, silent, and efficient riding experience. Powered
+                            by a 4.4 kW electric motor, it delivers instant acceleration and a top speed of around 75–82
+                            km/h, making it ideal for city traffic and daily travel.
+
+                            With multiple battery options and a range of up to 145–212 km per charge, the iQube ensures
+                            long rides with minimal charging concerns. It also features advanced connectivity options
+                            like Bluetooth-enabled navigation, ride statistics, and smart alerts, along with a fully
+                            digital display and LED lighting, making it a practical and future-ready scooter.</p>
+                          <br>
+
+                          <h5> Key Features</h5>
+                          4.4 kW Electric Motor <br>
+                          Long Range (Up to 145–212 km per charge)<br>
+                          SmartXonnect Bluetooth Connectivity<br>
+                          Fully Digital TFT Display<br>
+                          LED Lighting Setup<br>
+                          Eco & Power Riding Modes
+
+                        </div>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-outline-warning" data-bs-dismiss="modal">Close</button>
+                      <button type="button" class="btn btn-outline-primary">Test Drive</button>
+                      <button type="button" class="btn btn-outline-success">Rs.1,10,000</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+  </section>
+
+  <!-- Caruseol Scooters more to update -->
+
+  <div id="carouselExampleAutoplayings1" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <section class="row container-fluid my-5">
+          <div class="col-sm-8 mx-auto g-4">
+
+            <div class="card mb-3 mb-4" style="max-width: 1500px;">
+              <div class="row g-0">
+                <div class="col-md-4">
+                  <img
+                    src="https://cdn.suzukimotorcycle.co.in/public-live/uploads/color-images/original/Burgman%20Street%20-%20Standard%20white%20side%20shot_61bd872eae161_61c97f532a208.jpeg"
+                    class="img-fluid rounded-start" alt="...">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body">
+                    <h3 class="card-title ">Suzuki Burgman Street 125</h3>
+                    <p class="card-text">A premium Maxi-style scooter offering comfort and long ride capability.</p>
+                    <h5>Features</h5>
+                    <ul>
+                      <li>Maxi Design</li>
+                      <li>USB charger</li>
+                      <li>Comfortable seating</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card mb-3 mb-4" style="max-width: 1500px;">
+              <div class="row g-0">
+                <div class="col-md-4">
+                  <img src="https://imgd.aeplcdn.com/1280x720/n/cw/ec/147925/450x-right-side-view-2.png?isig=0&q=100"
+                    class="img-fluid rounded-start" alt="...">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body">
+                    <h3 class="card-title">Ather 450X</h3>
+                    <p class="card-text">A high-performance electric scooter packed with advanced technology.</p>
+                    <h5>Features</h5>
+                    <ul>
+                      <li>Touchscreen Dashboard</li>
+                      <li>Fast Charging</li>
+                      <li>Riding Modes</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplayings1"
+      data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplayings1"
+      data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+  <!-- test ride -->
+  <section class="container-fluid bg-dark m-auto h-100 py-5 " id="testRide">
+    <div class="row .d-flex ">
+
+      <div class="col-6 ps-5">
+        <video style="width:100%" autoplay muted loop>
+          <source src="./Media/WANTED Ducati V4 Shortfilm.mp4">
+        </video>
+      </div>
+      <div class="col-6 .d-flex flex-row text-center align-content-center">
+
+        <h4 class="my-5 fs-3 text-light">Don’t just imagine the ride—experience it. <br>Book your Test Ride Now!</h2>
+
+          <div class="testbtn">
+
+            <!-- Button trigger modal -->
+            <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal"
+              data-bs-target="#staticBackdrop">
+              Test Ride Now
+            </button>
+
+            <!-- Modal -->
+            <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+              aria-labelledby="staticBackdropLabel" aria-hidden="true">
+              <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                  <div class="modal-header ">
+                    <h1 class="modal-title fs-4 w-100 text-center" id="staticBackdropLabel">TEST RIDE REGISTERATION FORM
+                    </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                    <form>
+                      <div class="row">
+
+                        <!-- Full Name -->
+                        <div class="col-md-6 mb-3">
+                          <input type="text" class="form-control" placeholder="Full Name" required>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="col-md-6 mb-3">
+                          <input type="tel" class="form-control" placeholder="Phone Number" required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="col-md-6 mb-3">
+                          <input type="email" class="form-control" placeholder="Email Address" required>
+                        </div>
+
+                        <!-- Bike Model -->
+                        <div class="col-md-6 mb-3">
+                          <select class="form-select" required>
+                            <option selected disabled>Select Model</option>
+                            <option>Bike</option>
+                            <option>Scooter</option>
+                            <option>Quad Bike</option>
+                          </select>
+                        </div>
+
+                        <!-- City -->
+                        <div class="col-md-6 mb-3">
+                          <input type="text" class="form-control" placeholder="City / Location" required>
+                        </div>
+
+                        <!-- Showroom -->
+                        <div class="col-md-6 mb-3">
+                          <select class="form-select">
+                            <option selected disabled>Select Showroom</option>
+                            <option>Kochi</option>
+                            <option>Trivandrum</option>
+                            <option>Kozhikode</option>
+                          </select>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="col-md-6 mb-3">
+                          <input type="date" class="form-control" required>
+                        </div>
+
+                        <!-- Time Slot -->
+                        <div class="col-md-6 mb-3">
+                          <select class="form-select" required>
+                            <option selected disabled>Select Time Slot</option>
+                            <option>Morning</option>
+                            <option>Afternoon</option>
+                            <option>Evening</option>
+                          </select>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="col-12 mb-3">
+                          <textarea class="form-control" rows="3"
+                            placeholder="Additional Message (Optional)"></textarea>
+                        </div>
+
+                        <!-- Consent -->
+                        <div class="col-12 mb-3">
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" required>
+                            <label class="form-check-label">
+                              <input type="checkbox">
+                              I agree to be contacted regarding my test ride booking
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+
+                    </form>
+                  </div>
+                  <div class="modal-footer">
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-dark w-100" data-bs-dismiss="modal">
+                        Book Test Ride
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- footer with contact -->
+  <div class="container-fluid  bg-warning p-5" id="contacts">
+    <footer class="mt-5">
+      <div class="row">
+        <div class="col-6 col-md-2 mb-3">
+          <h5>Social Medias</h5>
+          <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Facebook</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Instagram</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Youtube</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Whatsapp</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">X</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2 mb-3">
+          <h5>Customer Support</h5>
+          <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">FAQs</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Service Centers</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Warranty</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Booking Service</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2 mb-3">
+          <h5>Location</h5>
+          <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Kochi | TVM | Kozhikode</a>
+            </li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">ridenova2026@gmail.com</a>
+            </li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">9 AM - 8 PM</a></li>
+          </ul>
+        </div>
+        <div class="col-md-5 offset-md-1 mb-3">
+          <form>
+            <h5>Subscribe to our RideNova</h5>
+            <p>Monthly digest of what's new and exciting from us.</p>
+            <div class="d-flex flex-column flex-sm-row w-100 gap-2"> <label for="newsletter1"
+                class="visually-hidden">Email address</label> <input id="newsletter1" type="email" class="form-control"
+                placeholder="Email address"> <button class="btn btn-dark" type="button">Subscribe</button> </div>
+          </form>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-center py-4 my-4 border-top border-dark">
+        <p>© 2026 RideNova, Inc. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+</body>
+
+</html>
